@@ -11,6 +11,9 @@ import {
   buildRoleRepairInput,
   quoteInDraft,
   summarizeWorldAudit,
+  roleNamesForMatch,
+  pickAppearingRoles,
+  pickChangedRoles,
 } from '../lib/core/world-audit.js'
 
 const DRAFT = '第1章 夜路\n\n林见秋撑着伞走过石桥。\n\n陆沉笑着说：“别怕，我带你飞上屋顶。”\n'
@@ -71,4 +74,25 @@ test('summarizeWorldAudit：给候选列表/记录用的摘要', () => {
   const s = summarizeWorldAudit({ passed: false, high: 1, medium: 2, low: 0, repaired: true, roles: [{ name: '陆沉', passed: false }, { name: '林见秋', passed: true }] })
   assert.deepEqual(s, { passed: false, high: 1, medium: 2, low: 0, repaired: true, roles: 2, failedRoles: ['陆沉'] })
   assert.equal(summarizeWorldAudit(null), null)
+})
+
+test('省钱审核范围：只审正文出现（名字/别名）的角色；修订后只重审受影响角色', () => {
+  const agents = [
+    { name: '林见秋', card: '姓名：林见秋\n性别：女' },
+    { name: '陆沉', card: '姓名：陆沉\n别名：阿沉、沉哥' },
+    { name: '阿婆', card: '姓名：阿婆\n身份：邻居' },
+  ]
+  assert.deepEqual(roleNamesForMatch(agents[1]), ['陆沉', '阿沉', '沉哥'])
+  const draft = '林见秋把信收好。\n\n阿沉敲了敲门：“是我。”'
+  const appeared = pickAppearingRoles(agents, draft).map((a) => a.name)
+  assert.deepEqual(appeared, ['林见秋', '陆沉'])
+  assert.deepEqual(pickAppearingRoles(agents, '今天天气很好。'), [])
+
+  const before = '林见秋把信收好。\n\n陆沉笑着说：“我带你飞上屋顶。”\n\n阿婆在楼下。'
+  const after = '林见秋把信收好。\n\n陆沉低声说：“我只是来告诉你一件事。”\n\n阿婆在楼下。'
+  const changed = pickChangedRoles(agents, before, after, ['陆沉'])
+  assert.deepEqual(changed, ['陆沉'], '改动段落只提到陆沉+原违规陆沉；没改到的林见秋、阿婆不重审')
+  // 修订只改了一句且没提别人时，只重审违规角色
+  const after2 = '林见秋把信收好。\n\n他只是来带个口信。\n\n阿婆在楼下。'
+  assert.deepEqual(pickChangedRoles(agents, before, after2, ['陆沉']), ['陆沉'])
 })
