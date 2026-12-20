@@ -1,0 +1,52 @@
+[
+  {
+    "name": "1. 夹具生成 32 角色、496 条边，其中至少 12 条带人物卡关系名",
+    "ok": true,
+    "extra": "nodes=32 edges=496 cardEdges=14"
+  },
+  {
+    "name": "2. 全部 496 条关系都用曲线 path 渲染（旧版是直线 line）",
+    "ok": true,
+    "extra": "paths=496 straight=0"
+  },
+  {
+    "name": "3. 默认选中角色01时显示关系名标签（≥6 条、≤12 条，有圆角底色胶囊和文字）",
+    "ok": true,
+    "extra": "labels=12 texts=同门师兄/生死之交/青梅竹马/一生宿敌/救命恩人/结义兄弟/指腹为婚/掌柜与伙计/同窗好友/隔壁邻居/头号对手/生死战友"
+  },
+  {
+    "name": "4. 关系名胶囊彼此不重叠（矩形两两不相交）",
+    "ok": true,
+    "extra": "overlapPairs=0"
+  },
+  {
+    "name": "5. 关系名不压住任何角色圆（胶囊与角色圆不相交，并留出间距）",
+    "ok": true,
+    "extra": "hits=0 minClear=8.1"
+  },
+  {
+    "name": "6. 标签完整落在 viewBox 内，不会被裁切",
+    "ok": true,
+    "extra": "viewBox=-536 -543 1082 1086"
+  },
+  {
+    "name": "7. 当前选中角色的相关曲线不穿过无关角色圆（逐条采样检查没有穿圆，留出安全间距）",
+    "ok": true,
+    "extra": "focusedHits=0 focusedEdgesHit=0 focusedMinClear=5.9 / all: edgesHit=67 minClear=-33.4"
+  },
+  {
+    "name": "8. 选中角色01时，它的 31 条相关线保持高亮，其余 465 条淡出为背景",
+    "ok": true,
+    "extra": "focused=31 highOpacity=31 dimOpacity=465"
+  },
+  {
+    "name": "9. 悬停角色05时切换为它的 31 条相关线与关系名（至少 1 个标签），其余线淡出",
+    "ok": true,
+    "extra": "labels=1 highlighted=31"
+  },
+  {
+    "name": "10. 页面运行期间无 JS 异常",
+    "ok": true,
+    "extra": ""
+  }
+]
