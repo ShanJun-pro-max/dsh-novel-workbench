@@ -17,6 +17,7 @@ import {
   readMemoryView,
   saveMemorySummary,
   listMemorySummaries,
+  removeMemorySummary,
 } from '../lib/server/memory.js'
 import { buildMemorySummaryInput, MEMORY_SUMMARY_SYSTEM } from '../lib/core/memory.js'
 
@@ -90,6 +91,12 @@ test('总数据库存储：新增/去重/更新/删除、总结标记已总结�
   assert.match(sums[0].text, /开篇先给动作/)
   assert.match(sums[0].file, /学习总结\.md$/u)
   await assert.rejects(() => saveMemorySummary('   ', []), /学习总结是空的/)
+  // 学习总结可单独删除，条目与 learnedAt 不动
+  assert.equal((await removeMemorySummary(sums[0].file)).ok, true)
+  assert.equal((await listMemorySummaries()).length, 0)
+  assert.equal((await readMemoryEntries()).find((e) => e.id === r1.entry.id).learnedAt !== '', true)
+  await assert.rejects(() => removeMemorySummary('../x.md'), /文件名不合法/)
+  await assert.rejects(() => removeMemorySummary('不存在.md'), /找不到/)
 
   // 标回待总结 + 删除
   const reset = await updateMemoryEntry(r1.entry.id, { learnedAt: '' })
