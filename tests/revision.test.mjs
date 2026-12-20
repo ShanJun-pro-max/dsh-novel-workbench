@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { createContext } from '../lib/server/context.js'
 import { createApi } from '../lib/server/api.js'
 import { createRevisionStore } from '../lib/server/revision.js'
-import { cleanRevisionOutput, isSameRevision, revisionKindLabel, revisionSystemPrompt, buildRevisionUserPrompt } from '../lib/core/revision.js'
+import { cleanRevisionOutput, isSameRevision, revisionKindLabel, revisionSystemPrompt, buildRevisionUserPrompt, buildRevisionReferenceBlock } from '../lib/core/revision.js'
 
 const BASE = '第1章 测试章\n\n第一段正文，雷声很大。\n\n第二段正文，他转身离开。\n'
 
@@ -311,4 +311,38 @@ test('提示词与输出清洗：保留第一行标题、剥代码围栏/开场�
   assert.equal(isSameRevision('abc\r\n', 'abc'), true)
   assert.equal(isSameRevision('abc', 'abd'), false)
   assert.equal(revisionKindLabel('restore'), '还原')
+})
+
+test('改稿参考块：偏好/规则/口径/成品书库/学习总结全部带入；缺资料为空；作者要求排在最前', () => {
+  const block = buildRevisionReferenceBlock({
+    profile: '偏好标记P：句子短一点。',
+    rules: '规则标记R：对白要口语。',
+    caliber: '口径标记C：主角不会飞。',
+    learnRef: '书库标记L：先动作后设定。',
+    memorySummaries: [
+      { title: '总结一', text: '总结标记M1：删重复心理描写。' },
+      { title: '总结二', text: '总结标记M2：章末留勾子。' },
+      { title: '总结三', text: '不应带入的第三份' },
+    ],
+  })
+  for (const marker of ['偏好标记P', '规则标记R', '口径标记C', '书库标记L', '总结标记M1', '总结标记M2']) assert.match(block, new RegExp(marker))
+  assert.doesNotMatch(block, /不应带入的第三份/)
+  assert.match(block, /作者本次修改要求 > 本书写作规则\/写作口径 > 偏好档案与其他学到的规律/)
+  const prompt = buildRevisionUserPrompt({ chapter: 2, title: '测试章', text: BASE, instruction: '把对白改口语', reference: block })
+  assert.match(prompt, /【改稿参考（只用来决定怎么写/)
+  assert.match(prompt, /偏好标记P/)
+  assert.match(prompt, /【作者修改要求】\n把对白改口语/)
+  assert.ok(prompt.indexOf('【作者修改要求】') < prompt.indexOf('【改稿参考'))
+  assert.ok(prompt.indexOf('【改稿参考') < prompt.indexOf('【当前正文'))
+  assert.match(revisionSystemPrompt(), /只用它来决定怎么写/)
+  assert.match(revisionSystemPrompt(), /【作者修改要求】> 本书写作规则\/写作口径/)
+
+  // 没有任何参照资料：不制造空的【改稿参考】段，旧行为保持
+  assert.equal(buildRevisionReferenceBlock({}), '')
+  const plain = buildRevisionUserPrompt({ chapter: 1, title: '测试章', text: BASE, instruction: '改短一点' })
+  assert.doesNotMatch(plain, /【改稿参考/)
+  // 超长偏好档案截断，不要无限撑大提示词
+  const long = buildRevisionReferenceBlock({ profile: '长'.repeat(3000) })
+  assert.match(long, /已截断/)
+  assert.ok(long.length < 2800)
 })
