@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto'
 import { createContext } from '../lib/server/context.js'
 import { createApi } from '../lib/server/api.js'
 import { createReviewStore, listReviewFeedback } from '../lib/server/review.js'
+import { readFeedbackEntries, upsertReviewFeedback, removeReviewFeedback, readReviewFeedbackView } from '../lib/server/review-feedback.js'
 import {
   REVIEW_ROLES,
   reviewRoleLabel,
@@ -64,14 +65,18 @@ test('提示词：逻辑审核和责编审读有不同职责，都要求 JSON + 
 
 test('审稿反馈块：作者误报理由进入提示词、确认有效单列；空反馈不生成段落；数量有上限', () => {
   const block = buildReviewFeedbackBlock([
-    { chapter: 2, chapterTitle: '对质', category: '人物行为', title: '行为不合理', quote: '雷战反手打了回去', verdict: 'wrong', reason: '前文交代过雷战是家暴男，这里是有迹可循的', updatedAt: '2026-12-21T01:00:00Z' },
-    { chapter: 2, chapterTitle: '对质', category: '时间线', title: '时间线冲突', quote: '第2天', verdict: 'correct', reason: '确实是同一天', updatedAt: '2026-12-21T01:01:00Z' },
+    { book: '对质书', roleLabel: '逻辑审核', chapter: 2, chapterTitle: '对质', category: '人物行为', title: '行为不合理', quote: '雷战反手打了回去', verdict: 'wrong', reason: '前文交代过雷战是家暴男，这里是有迹可循的', updatedAt: '2026-12-21T01:00:00Z' },
+    { book: '另一本', roleLabel: '责编审读', chapter: 2, chapterTitle: '对质', category: '时间线', title: '时间线冲突', quote: '第2天', verdict: 'correct', reason: '确实是同一天', updatedAt: '2026-12-21T01:01:00Z' },
     { verdict: 'other', reason: '不合法的值应忽略' },
   ])
   assert.match(block, /作者判定的误报（不要重犯）/)
   assert.match(block, /前文交代过雷战是家暴男/)
+  assert.match(block, /《对质书》 第2章 对质 · 逻辑审核/)
+  assert.match(block, /来自作者的不同作品，跨书共用/)
+  assert.match(block, /不要把其他书的人物、剧情当成当前书的设定/)
   assert.match(block, /确认有效的问题（可继续留意）/)
   assert.match(block, /确实是同一天/)
+  assert.match(block, /《另一本》 第2章 对质 · 责编审读/)
   assert.doesNotMatch(block, /不合法的值应忽略/)
   assert.ok(block.indexOf('误报（不要重犯）') < block.indexOf('确认有效的问题'))
   assert.match(reviewSystemPrompt('logic'), /【作者审稿反馈】/)
@@ -118,6 +123,64 @@ test('listReviewFeedback：同一问题跨报告只保留最新一次反馈，�
   assert.equal(list[0].verdict, 'correct')
   assert.equal(list[0].reason, '新确认')
   assert.equal((await listReviewFeedback(dir, { stateDirOf, role: 'editor' })).length, 0)
+})
+
+test('跨书误判总库：保留书名/段落/原因，同问题合并更新，不同书各自保留，可移除', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'novel-review-feedback-global-test-'))
+  const oldEnv = process.env.DSH_NOVEL_REVIEW_FEEDBACK_DIR
+  process.env.DSH_NOVEL_REVIEW_FEEDBACK_DIR = dir
+  t.after(async () => {
+    if (oldEnv === undefined) delete process.env.DSH_NOVEL_REVIEW_FEEDBACK_DIR
+    else process.env.DSH_NOVEL_REVIEW_FEEDBACK_DIR = oldEnv
+    await rm(dir, { recursive: true, force: true })
+  })
+  const base = {
+    bookDir: 'D:/books/甲书',
+    chapter: 2,
+    chapterTitle: '对质',
+    role: 'logic',
+    roleLabel: '逻辑审核',
+    reportId: 'rv-1',
+    issueId: 1,
+    title: '行为不合理',
+    category: '人物行为',
+    quote: '雷战反手打了回去',
+    why: '示例依据',
+    suggestion: '示例建议',
+  }
+  const e1 = await upsertReviewFeedback({ ...base, book: '甲书', verdict: 'wrong', reason: '前文交代过雷战有家暴前史，这里不是矛盾' })
+  let view = await readReviewFeedbackView()
+  assert.equal(view.stats.total, 1)
+  assert.equal(view.entries[0].book, '甲书')
+  assert.equal(view.entries[0].quote, '雷战反手打了回去')
+  assert.equal(view.entries[0].reason, '前文交代过雷战有家暴前史，这里不是矛盾')
+  assert.equal((await readFeedbackEntries()).length, 1)
+
+  // 同一报告/同一问题改判：合并为一条，保留原 id，不重复堆积
+  const e1b = await upsertReviewFeedback({ ...base, book: '甲书', verdict: 'correct', reason: '改为确认有效' })
+  assert.equal(e1b.id, e1.id)
+  view = await readReviewFeedbackView()
+  assert.equal(view.stats.total, 1)
+  assert.equal(view.stats.wrong, 0)
+  assert.equal(view.stats.correct, 1)
+  assert.equal(view.entries[0].reason, '改为确认有效')
+
+  // 另一本书的同类问题：单独一条，出处包含另一本书；全局提示词同时带两本书的反馈
+  const e2 = await upsertReviewFeedback({ ...base, bookDir: 'D:/books/乙书', book: '乙书', reportId: 'rv-2', verdict: 'wrong', reason: '乙书里这是公开传闻，与私下和解不矛盾' })
+  assert.notEqual(e2.id, e1.id)
+  view = await readReviewFeedbackView()
+  assert.equal(view.stats.total, 2)
+  const block = buildReviewFeedbackBlock(view.entries)
+  assert.match(block, /《甲书》/)
+  assert.match(block, /《乙书》/)
+  assert.match(block, /乙书里这是公开传闻，与私下和解不矛盾/)
+  assert.match(block, /来自作者的不同作品，跨书共用/)
+
+  const removed = await removeReviewFeedback({ id: e1.id })
+  assert.equal(removed.removed, true)
+  view = await readReviewFeedbackView()
+  assert.equal(view.stats.total, 1)
+  assert.equal(view.entries[0].book, '乙书')
 })
 
 test('parseReviewOutput：剥围栏、规整字段、按严重度排序、核对 quote 是否在正文里', () => {
