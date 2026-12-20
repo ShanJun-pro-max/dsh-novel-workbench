@@ -1,0 +1,882 @@
+{
+  "generatedAt": "2026-12-20T04:42:05.521Z",
+  "books": [
+    {
+      "name": "《回到恐龙时代！》作者： 故乡异客.txt",
+      "encoding": "gb18030",
+      "uniqueChapters": 196,
+      "avgChars": 7911,
+      "maxChars": 14823,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 3562,
+          "heading": "第1章 重生成了恐龙幼崽怎么办",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 10
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 12
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 2
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 99,
+          "chars": 10008,
+          "heading": "第99章 【八更】三角龙只能和三角龙在一起",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 2
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 154,
+          "chars": 14823,
+          "heading": "第154章 【二更】震惊霸王龙竟当众做这种事",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    },
+    {
+      "name": "《我家的剑仙大人》作者：伴读小牧童.txt",
+      "encoding": "gb18030",
+      "uniqueChapters": 486,
+      "avgChars": 4553,
+      "maxChars": 10868,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 2887,
+          "heading": "第001章 好人之路，渐行渐远。",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 4
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 244,
+          "chars": 5348,
+          "heading": "第244章 沉默的羔羊",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 4
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 486,
+          "chars": 10868,
+          "heading": "第486章 终章",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    },
+    {
+      "name": "《爷的尊严呢》TXT全集下载.txt",
+      "encoding": "utf-16le",
+      "uniqueChapters": 85,
+      "avgChars": 2805,
+      "maxChars": 4370,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 2487,
+          "heading": "第1章毛子进了村",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 4
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 43,
+          "chars": 2383,
+          "heading": "第43章珍贵之物",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 4
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 33,
+          "chars": 4370,
+          "heading": "第33章爷笑了",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    },
+    {
+      "name": "你给我变回大猫！.txt",
+      "encoding": "gb18030",
+      "uniqueChapters": 129,
+      "avgChars": 3776,
+      "maxChars": 11569,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 4142,
+          "heading": "第1章",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 65,
+          "chars": 4072,
+          "heading": "第65章",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 10
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 28,
+          "chars": 11569,
+          "heading": "第28章",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 5
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    },
+    {
+      "name": "冒牌催眠师.txt",
+      "encoding": "gb18030",
+      "uniqueChapters": 693,
+      "avgChars": 2872,
+      "maxChars": 6151,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 4853,
+          "heading": "第1章 神经病缔造者",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 2
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 2
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 347,
+          "chars": 2528,
+          "heading": "第347章 萧家",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 2
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 10
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 180,
+          "chars": 6151,
+          "heading": "第180章 一代航海家郑公公",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    },
+    {
+      "name": "大猫总裁的婚后日常.txt",
+      "encoding": "gb18030",
+      "uniqueChapters": 75,
+      "avgChars": 4038,
+      "maxChars": 10166,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 4129,
+          "heading": "第1章 结婚协议书",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 2
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 38,
+          "chars": 3949,
+          "heading": "第38章 羚羊婆婆",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 2
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 9
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 26,
+          "chars": 10166,
+          "heading": "第26章 亲一口，变王子",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 2
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    },
+    {
+      "name": "快穿之打脸狂魔.txt",
+      "encoding": "gb18030",
+      "uniqueChapters": 102,
+      "avgChars": 9494,
+      "maxChars": 488806,
+      "picked": [
+        {
+          "chapter": 1,
+          "chars": 3563,
+          "heading": "第1章 1.1",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 2
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 7
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 2
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 52,
+          "chars": 3261,
+          "heading": "第52章 6.1",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 5
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 3
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 6
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 8
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 4
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "chapter": 102,
+          "chars": 488806,
+          "heading": "第102章 10.7",
+          "steps": [
+            {
+              "step": "revision.get",
+              "ok": true,
+              "ms": 17
+            },
+            {
+              "step": "revision.get again (idempotent)",
+              "ok": true,
+              "ms": 24
+            },
+            {
+              "step": "revision.save",
+              "ok": true,
+              "ms": 38
+            },
+            {
+              "step": "revision.restore",
+              "ok": true,
+              "ms": 50
+            },
+            {
+              "step": "revision.finalize",
+              "ok": true,
+              "ms": 24
+            },
+            {
+              "step": "stale save rejected",
+              "ok": true,
+              "ms": 23
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "steps": []
+    }
+  ],
+  "totals": {
+    "books": 7,
+    "chaptersTested": 21,
+    "steps": 126,
+    "passed": 126,
+    "failed": 0
+  },
+  "elapsedMs": 1227,
+  "anyFail": false
+}

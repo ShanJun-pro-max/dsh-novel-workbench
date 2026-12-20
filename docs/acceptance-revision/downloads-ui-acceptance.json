@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-20T04:42:27.643Z",
+  "cases": [
+    {
+      "label": "10k字常规章节",
+      "book": "大猫总裁的婚后日常.txt",
+      "chapter": 26,
+      "chars": 10166,
+      "checks": [
+        {
+          "name": "载入真实长章节正文",
+          "ok": true,
+          "extra": "10166 字"
+        },
+        {
+          "name": "初始版本 v1",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "保存生成 v2 且落盘",
+          "ok": true,
+          "extra": "77ms"
+        },
+        {
+          "name": "版本历史 2 个版本",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "差异视图打开且含新增/删除统计",
+          "ok": true,
+          "extra": "140ms · 新增 2 行"
+        },
+        {
+          "name": "差异视图含追加标记",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "还原到 v1 后与原章节逐字一致",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "还原后磁盘正文与原章节一致",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "刷新后仍为 v3、3 个版本、正文正确",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "页面无 JS 异常",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "ms": {
+        "fill": 244,
+        "save": 77,
+        "diffOpen": 140
+      },
+      "ok": true
+    },
+    {
+      "label": "488k字超长章节",
+      "book": "快穿之打脸狂魔.txt",
+      "chapter": 102,
+      "chars": 488806,
+      "checks": [
+        {
+          "name": "载入真实长章节正文",
+          "ok": true,
+          "extra": "488806 字"
+        },
+        {
+          "name": "初始版本 v1",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "保存生成 v2 且落盘",
+          "ok": true,
+          "extra": "155ms"
+        },
+        {
+          "name": "版本历史 2 个版本",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "差异视图打开且含新增/删除统计",
+          "ok": true,
+          "extra": "2596ms · 新增 2 行"
+        },
+        {
+          "name": "差异视图含追加标记",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "还原到 v1 后与原章节逐字一致",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "还原后磁盘正文与原章节一致",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "刷新后仍为 v3、3 个版本、正文正确",
+          "ok": true,
+          "extra": ""
+        },
+        {
+          "name": "页面无 JS 异常",
+          "ok": true,
+          "extra": ""
+        }
+      ],
+      "ms": {
+        "fill": 6085,
+        "save": 155,
+        "diffOpen": 2596
+      },
+      "ok": true
+    }
+  ],
+  "anyFail": false
+}
