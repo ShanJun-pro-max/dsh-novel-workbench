@@ -11,12 +11,13 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { createContext } from '../lib/server/context.js'
 import { createApi } from '../lib/server/api.js'
-import { createReviewStore } from '../lib/server/review.js'
+import { createReviewStore, listReviewFeedback } from '../lib/server/review.js'
 import {
   REVIEW_ROLES,
   reviewRoleLabel,
   reviewSystemPrompt,
   buildReviewUserPrompt,
+  buildReviewFeedbackBlock,
   parseReviewOutput,
   quoteFoundInText,
 } from '../lib/core/review.js'
@@ -59,6 +60,64 @@ test('提示词：逻辑审核和责编审读有不同职责，都要求 JSON + 
   assert.match(p2, /confidence=low/)
   const p3 = buildReviewUserPrompt({ role: 'editor', chapter: 1, title: '', text: TEXT, context: '' })
   assert.match(p3, /没有可用的偏好档案或写作规则/)
+})
+
+test('审稿反馈块：作者误报理由进入提示词、确认有效单列；空反馈不生成段落；数量有上限', () => {
+  const block = buildReviewFeedbackBlock([
+    { chapter: 2, chapterTitle: '对质', category: '人物行为', title: '行为不合理', quote: '雷战反手打了回去', verdict: 'wrong', reason: '前文交代过雷战是家暴男，这里是有迹可循的', updatedAt: '2026-12-21T01:00:00Z' },
+    { chapter: 2, chapterTitle: '对质', category: '时间线', title: '时间线冲突', quote: '第2天', verdict: 'correct', reason: '确实是同一天', updatedAt: '2026-12-21T01:01:00Z' },
+    { verdict: 'other', reason: '不合法的值应忽略' },
+  ])
+  assert.match(block, /作者判定的误报（不要重犯）/)
+  assert.match(block, /前文交代过雷战是家暴男/)
+  assert.match(block, /确认有效的问题（可继续留意）/)
+  assert.match(block, /确实是同一天/)
+  assert.doesNotMatch(block, /不合法的值应忽略/)
+  assert.ok(block.indexOf('误报（不要重犯）') < block.indexOf('确认有效的问题'))
+  assert.match(reviewSystemPrompt('logic'), /【作者审稿反馈】/)
+  assert.match(reviewSystemPrompt('editor'), /【作者审稿反馈】/)
+  const p = buildReviewUserPrompt({ role: 'logic', chapter: 2, title: '对质', text: TEXT, context: '### 大纲\n测试', feedback: block })
+  assert.match(p, /【作者审稿反馈（历史纠错，必须参考）】/)
+  assert.ok(p.indexOf('【作品资料') < p.indexOf('【作者审稿反馈'))
+  assert.ok(p.indexOf('【作者审稿反馈') < p.indexOf('【待审章节】'))
+  assert.doesNotMatch(buildReviewUserPrompt({ role: 'logic', chapter: 2, title: '对质', text: TEXT, context: '### 大纲\n测试' }), /作者审稿反馈/)
+  assert.equal(buildReviewFeedbackBlock([]), '')
+  const many = Array.from({ length: 25 }, (_, i) => ({ verdict: 'wrong', reason: '理由' + String(i), updatedAt: '2026-12-21T01:' + String(i).padStart(2, '0') + ':00Z' }))
+  const manyBlock = buildReviewFeedbackBlock(many)
+  assert.equal((manyBlock.match(/^- \[误报\]/gmu) || []).length, 20)
+  assert.match(manyBlock, /其余 5 条较早反馈未列出/)
+})
+
+test('review store setFeedback：写入/修改/清除反馈只改报告；不存在的报告/问题报错', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'novel-review-feedback-test-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const store = createReviewStore({ projectDir: dir, stateDirOf: (p) => join(p, '.dsh-novel-studio'), chapter: 1 })
+  const r = await store.save({ role: 'logic', roleLabel: '逻辑审核', chapterTitle: '测试', summary: '', strengths: [], issues: [{ id: 1, title: 'A', quote: 'q', why: 'w', suggestion: 's' }] })
+  const r2 = await store.setFeedback(r.id, 1, { verdict: 'wrong', reason: '这里前文交代过', updatedAt: '2026-12-21T00:00:00Z' })
+  assert.equal(r2.issues[0].feedback.verdict, 'wrong')
+  const g = await store.get(r.id)
+  assert.equal(g.issues[0].feedback.reason, '这里前文交代过')
+  await store.setFeedback(r.id, 1, null)
+  assert.equal((await store.get(r.id)).issues[0].feedback, undefined)
+  await assert.rejects(() => store.setFeedback(r.id, 99, { verdict: 'wrong' }), /找不到这条审稿问题/)
+  await assert.rejects(() => store.get('../evil'), /报告编号不合法/)
+})
+
+test('listReviewFeedback：同一问题跨报告只保留最新一次反馈，且按角色过滤', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'novel-review-feedback-list-test-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const stateDirOf = (p) => join(p, '.dsh-novel-studio')
+  const store = createReviewStore({ projectDir: dir, stateDirOf, chapter: 1 })
+  const issue = { id: 1, title: '行为不合理', category: '人物行为', quote: '反手打了回去', why: '示例依据', suggestion: '示例建议' }
+  const rA = await store.save({ role: 'logic', chapterTitle: '测试', summary: '', strengths: [], issues: [issue] })
+  await store.setFeedback(rA.id, 1, { verdict: 'wrong', reason: '旧误报', updatedAt: '2026-12-21T00:00:00Z' })
+  const rB = await store.save({ role: 'logic', chapterTitle: '测试', summary: '', strengths: [], issues: [issue] })
+  await store.setFeedback(rB.id, 1, { verdict: 'correct', reason: '新确认', updatedAt: '2026-12-21T01:00:00Z' })
+  const list = await listReviewFeedback(dir, { stateDirOf, role: 'logic' })
+  assert.equal(list.length, 1)
+  assert.equal(list[0].verdict, 'correct')
+  assert.equal(list[0].reason, '新确认')
+  assert.equal((await listReviewFeedback(dir, { stateDirOf, role: 'editor' })).length, 0)
 })
 
 test('parseReviewOutput：剥围栏、规整字段、按严重度排序、核对 quote 是否在正文里', () => {
