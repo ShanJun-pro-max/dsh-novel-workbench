@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "passed": 10,
+  "results": [
+    {
+      "name": "1. 夹具：导入一本拆书任务，且情节体检能报出无卡角色「张三」",
+      "ok": true,
+      "extra": "taskId=20261222131244-6867 issues=无卡角色"
+    },
+    {
+      "name": "2. 点任务上的「＋ 类型」弹出页面内「设置书库信息」弹窗（不触发原生 prompt）",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "3. 填类型「兽人」、作者「测试作者」按 Enter → 弹窗关闭、真实保存到任务并回显",
+      "ok": true,
+      "extra": "{\"name\":\"测试拆书.txt\",\"format\":\"txt\",\"chars\":62,\"chunks\":1,\"targetChars\":8000,\"createdAt\":\"2026-12-22T13:12:44.054Z\",\"type\":\"兽人\",\"author\":\"测试作者\"}"
+    },
+    {
+      "name": "4. 「设置书库信息」点取消关闭，不保存改动",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "5. 建卡弹窗点「＋ 添加字段」弹出页面内输入弹窗（不触发原生 prompt）",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "6. 空字段名点添加 → 行内报错「字段名不能为空」，弹窗不关",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "7. 重复字段名「姓名」→ 行内报错并保留弹窗",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "8. 填「职业」按 Enter → 弹窗关闭，建卡弹窗新增「职业」字段",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "9. 全程没有触发任何原生 prompt/alert/confirm 对话框",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "10. 页面运行期间无 JS 异常",
+      "ok": true,
+      "extra": ""
+    }
+  ]
+}
