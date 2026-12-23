@@ -10,6 +10,16 @@
 
 ---
 
+## [3.25.2] - 2026-12-23
+
+### 发布 · 同 3.25.1 代码，重新发布以避开 npm 暂存窗口
+
+- 3.25.1 的 `npm publish` 返回成功后，npm registry 将版本挂入 staged-publish 窗口：`npm view`/版本详情读不到 3.25.1，再次上传返回 `409 Cannot publish over previously staged version "3.25.1"`，`npm stage list` 为空（已知 npm registry 问题 [npm/cli#9889](https://github.com/npm/cli/issues/9889)）。
+- 因此代码不变，仅把版本号升到 **3.25.2** 后重新发布。功能、模板与 3.25.1 验收完全一致。
+- **验收**：`check.mjs` 6/6、`doctor.mjs` 9/9、`npm test` 43/43；浏览器 UI 回归 24/24、27/27，内置规则链路 18/18，页面无 JS 异常。详见 `docs/验收-内置三道栅栏-v3.25.2.md`。
+
+---
+
 ## [3.25.1] - 2026-12-23
 
 ### 修复 · 内置写作规则去掉说明性抬头
