@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "passed": 24,
+  "results": [
+    {
+      "name": "1. 导入测试书：整本正文入库并记录字数",
+      "ok": true,
+      "extra": "taskId=20261223041855-3296 chars=122 chunks=3"
+    },
+    {
+      "name": "2. 一键分析区出现「分块分析 / 全书分析」两种可选模式，默认分块",
+      "ok": true,
+      "extra": "● 🧩 分块分析 | ○ 📖 全书分析"
+    },
+    {
+      "name": "3. 默认分块模式保留原按钮与提示",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "4. 切到「全书分析」：高亮切换，按钮变为全书分析并注明保存文件与写作提示",
+      "ok": true,
+      "extra": "整本一次读完 · 存 全书分析.md/json · 附写作提示"
+    },
+    {
+      "name": "5. 点击全书分析 → 后台作业完成（analysisMode=whole，无失败/跳过）",
+      "ok": true,
+      "extra": "state=done msg=全书融合完成：用了 1 本的全书分析报告。可以写进偏好档案了。"
+    },
+    {
+      "name": "6. 只调用模型 2 次：1 次全书分析 + 1 次跨书融合；没有开篇/粗扫/精读/分块汇总调用",
+      "ok": true,
+      "extra": "newCalls=2 whole=1 cross=1"
+    },
+    {
+      "name": "7. 全书分析请求带整本正文首尾与元信息（未删节、不只是开头）",
+      "ok": true,
+      "extra": "172 chars"
+    },
+    {
+      "name": "8. 作业结果：来自全书报告融合（reportMode=whole），任务标记有全书报告、尚无分块报告",
+      "ok": true,
+      "extra": "whole"
+    },
+    {
+      "name": "9. 全书报告真实落盘：全书分析.md 含「写作提示」，全书分析.json 含结构化结论",
+      "ok": true,
+      "extra": "C:\\Users\\18708\\AppData\\Local\\Temp\\novel-ui-harness\\appcopy\\fake-home\\.dsh\\novel-learn\\20261223041855-3296\\全书分析.md"
+    },
+    {
+      "name": "10. 保存的数据包含完整来源：字数/未删节/上限/模型/时间/秒出提示",
+      "ok": true,
+      "extra": "{\"chars\":122,\"tips\":3,\"prefer\":2}"
+    },
+    {
+      "name": "11. 全书模式不产生分块文件（scan.json/digest.json/报告.md 均不存在）",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "12. learn.list 带 hasWhole/wholeChars，供界面区分两种报告",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "13. learn.get 返回已保存的 wholeReport/wholeMd/wholeMaxChars",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "14. 任务行出现「全书✓」状态标签",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "15. 打开任务能看到「📖 全书分析报告」和保存说明（全书分析.md / 全书分析.json、未删节、提示数）",
+      "ok": true,
+      "extra": "📖 全书分析报告 已保存 🗄 收入总库 📥 追加到档案 已保存：全书分析.md / 全书分析.json · 122 字（未删节） · 12-23 12:18 · mock/mock-revise · 附 3 条写作提示 💡 写作提示（3 条） · 写新章优先照「先给动作再补设定」，开头别先解释设定。 · 章末只留一个具体物件或一句话当钩。 · 中段铺"
+    },
+    {
+      "name": "16. 报告上方单独高亮「写作提示」（含模型给的三条提示）",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "17. 任务详情提供「↻ 重新分析全书」按钮与保存状态",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "18. 刷新后切到「全书分析」并打开任务，全书报告/写作提示/保存时间仍在",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "19. 再次全书分析：新报告已保存，旧版备份到 全书分析历史/（md + json 都在）",
+      "ok": true,
+      "extra": "2026-12-23T04-18-57-714Z-全书分析.json, 2026-12-23T04-18-57-714Z-全书分析.md"
+    },
+    {
+      "name": "20. 同一任务再跑分块分析：后台完成（analysisMode=chunk），生成分块报告",
+      "ok": true,
+      "extra": "合并完成：用了 1 本的报告。可以写进偏好档案了。"
+    },
+    {
+      "name": "21. 两种分析结果并存：hasWhole 与 hasReport 都为 true，全书分析.md 内容未被覆盖",
+      "ok": true,
+      "extra": "{\"hasWhole\":true,\"hasReport\":true}"
+    },
+    {
+      "name": "22. 超过 120,000 字的书：全书分析直接拦下并提示改用分块分析",
+      "ok": true,
+      "extra": "全书约 120001 字，超过单次全书分析上限 120000 字；请改用「分块分析」（这次没有调用模型，不消耗字数）。"
+    },
+    {
+      "name": "23. 超限时没有调用模型、没有写出全书报告",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "24. 全程没有原生对话框、页面无 JS 异常",
+      "ok": true,
+      "extra": ""
+    }
+  ]
+}
