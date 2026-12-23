@@ -4,10 +4,24 @@
  */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { WHOLE_SYSTEM, WHOLE_BOOK_MAX_CHARS, buildWholeBookInput, parseSummaryReport } from '../lib/server/novel-learn.js'
+import {
+  WHOLE_SYSTEM,
+  WHOLE_SEGMENT_SYSTEM,
+  WHOLE_SYNTHESIS_SYSTEM,
+  WHOLE_BOOK_MAX_CHARS,
+  WHOLE_SINGLE_MAX_CHARS,
+  WHOLE_SEGMENT_CHARS,
+  buildWholeBookInput,
+  splitWholeText,
+  buildWholeSegmentInput,
+  buildWholeNotesInput,
+  parseSummaryReport,
+} from '../lib/server/novel-learn.js'
 
 test('全书分析提示词：要求通读整本，输出与分块同构，并多一段「写作提示」', () => {
-  assert.equal(WHOLE_BOOK_MAX_CHARS, 120000)
+  assert.equal(WHOLE_BOOK_MAX_CHARS, 500000)
+  assert.equal(WHOLE_SINGLE_MAX_CHARS, 12000)
+  assert.equal(WHOLE_SEGMENT_CHARS, 15000)
   assert.match(WHOLE_SYSTEM, /完整正文/)
   assert.match(WHOLE_SYSTEM, /一次给出/)
   assert.match(WHOLE_SYSTEM, /## 风格/)
@@ -17,6 +31,12 @@ test('全书分析提示词：要求通读整本，输出与分块同构，并�
   assert.match(WHOLE_SYSTEM, /## 写作提示/)
   assert.match(WHOLE_SYSTEM, /3-6 条/)
   assert.match(WHOLE_SYSTEM, /不要只凭开头或结尾的印象下结论/)
+  // 逐段通读笔记 + 汇总提示词：每段都要写、不许跳过；汇总覆盖全部笔记
+  assert.match(WHOLE_SEGMENT_SYSTEM, /通读笔记/)
+  assert.match(WHOLE_SEGMENT_SYSTEM, /不许跳过/)
+  assert.match(WHOLE_SYNTHESIS_SYSTEM, /逐段通读后得到的笔记汇总/)
+  assert.match(WHOLE_SYNTHESIS_SYSTEM, /## 写作提示/)
+  assert.match(WHOLE_SYNTHESIS_SYSTEM, /兼顾开头、中段和结尾/)
 })
 
 test('buildWholeBookInput：带书名/字数/类型/作者，完整插入整本正文，不截断', () => {
@@ -33,6 +53,42 @@ test('buildWholeBookInput：带书名/字数/类型/作者，完整插入整本�
   const bare = buildWholeBookInput('只有正文', {})
   assert.ok(bare.includes('书名：未命名'))
   assert.ok(bare.includes('只有正文'))
+})
+
+test('splitWholeText：长书按序切成不超过 15000 字的连续段，一个字都不丢', () => {
+  const chapters = []
+  for (let i = 0; i < 12; i += 1) chapters.push('第' + String(i + 1) + '章 标题\n\n' + '正'.repeat(1900) + '尾。')
+  const full = chapters.join('\n\n')
+  const segs = splitWholeText(full, 5000)
+  assert.ok(segs.length >= 4, '应切成多段')
+  for (const s of segs) {
+    assert.ok(s.length > 0 && s.length <= 5000, '每段不超过 5000 字')
+  }
+  assert.equal(segs.join(''), full, '所有段拼回后必须与原文完全一致（不丢字、不截断）')
+  assert.ok(segs.some((s) => s.includes('第1章 标题')))
+  assert.ok(segs[segs.length - 1].includes('尾。'))
+  // 没有换行的超长单段也能硬切成多段并完整拼回
+  const flat = '长'.repeat(31111)
+  const hard = splitWholeText(flat, 15000)
+  assert.equal(hard.length, 3)
+  assert.equal(hard.join(''), flat)
+  assert.deepEqual(splitWholeText('', 15000), [])
+})
+
+test('分段输入与汇总输入：带段号/覆盖全部笔记；短书整本输入与长书元数据一致', () => {
+  const meta = { name: '长书.txt', chars: 300000, type: '都市', author: '作者乙' }
+  const seg = buildWholeSegmentInput('本段正文AAA', meta, 2, 20)
+  assert.match(seg, /第 3 \/ 20 段/)
+  assert.match(seg, /全书总字数：300000 字/)
+  assert.match(seg, /类型：都市/)
+  assert.match(seg, /本段正文AAA/)
+
+  const all = buildWholeNotesInput(['笔记一', '笔记二', '笔记三'], { ...meta, segments: 3 })
+  assert.match(all, /【第 1 \/ 3 段通读笔记】/)
+  assert.match(all, /【第 3 \/ 3 段通读笔记】/)
+  assert.ok(all.includes('笔记一') && all.includes('笔记二') && all.includes('笔记三'))
+  assert.match(all, /覆盖整本/)
+  assert.match(all, /写作提示/)
 })
 
 test('parseSummaryReport：多解析「写作提示」并去重；没有时 tips 为空数组', () => {
