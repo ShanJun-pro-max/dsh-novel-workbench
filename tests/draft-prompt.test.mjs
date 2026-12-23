@@ -3,12 +3,14 @@
  */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   directionsSystemPrompt,
   buildDirectionsPrompt,
   draftSystemPrompt,
   buildDraftPrompt,
 } from '../lib/core/draft.js'
+import { CAP } from '../lib/core/pack.js'
 
 test('方向提示词：每个方向写清不同的开篇切入点，限制流程节点和模板化小动作', () => {
   const sys = directionsSystemPrompt()
@@ -55,4 +57,15 @@ test('候选用户提示：开篇直接从动作/对话/异常/冲突切入，�
     extra: '',
   })
   assert.match(withTail.text, /请写出第1章这一篇的完整正文。\s*$/)
+})
+
+test('写作包 canon 段必须带立项全文，并给立项留足预算', () => {
+  assert.ok(CAP.canon >= 8000, 'CAP.canon 需要容得下 写作口径 + 立项')
+  const api = readFileSync(new URL('../lib/server/api.js', import.meta.url), 'utf8')
+  const start = api.indexOf('const canonForPack = async')
+  const end = api.indexOf('const SETUP_DRAFT_SYSTEM', start)
+  assert.ok(start > 0 && end > start)
+  const body = api.slice(start, end)
+  assert.match(body, /add\('立项', await readSettingByKey\(projectDir, '立项', 5000\)\)/)
+  assert.match(body, /add\('写作口径'/)
 })
