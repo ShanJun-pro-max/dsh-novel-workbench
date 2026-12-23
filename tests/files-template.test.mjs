@@ -29,6 +29,8 @@ test('新作品骨架：自带完整写作规则/世界涌现等模板文件，�
   assert.match(WRITING_RULES_TEXT, /# 写作规则/)
   assert.match(WRITING_RULES_TEXT, /八条零容忍红线/)
   assert.match(WRITING_RULES_TEXT, /三道栅栏速查/)
+  assert.doesNotMatch(WRITING_RULES_TEXT, /版本：|来源：|使用方式：|番茄三课|对应第[一二三]篇/)
+  assert.equal(WRITING_RULES_TEXT.split('\n').find((line) => line.trim() !== ''), '# 写作规则')
   assert.match(WRITING_RULES_TEXT, /第一道栅栏：内容栅/)
   assert.match(WRITING_RULES_TEXT, /第二道栅栏：文风与版式栅/)
   assert.match(WRITING_RULES_TEXT, /第三道栅栏：硬伤与节奏栅/)
