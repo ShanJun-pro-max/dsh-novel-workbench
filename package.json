@@ -1,6 +1,6 @@
 {
   "name": "dsh-novel-workbench",
-  "version": "3.24.0",
+  "version": "3.25.0",
   "description": "小说工坊：DSH 的一页式小说创作工作台。章节看板、候选稿抽卡与合稿、素材回收站、偏好档案与类型库、剧情总结索引与别称识别、情节体检，以及读几本成品书提炼写法、写稿时照着用的成品书库。",
   "license": "MIT",
   "author": "",
@@ -32,7 +32,8 @@
     "install.mjs",
     "README.md",
     "LICENSE",
-    "世界涌现.md"
+    "世界涌现.md",
+    "写作规则.md"
   ],
   "scripts": {
     "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/server/api.js && node --check lib/server/revision.js && node --check lib/server/review.js && node --check lib/server/review-feedback.js && node --check lib/server/memory.js && node --check lib/server/novel-learn.js && node --check lib/server/novel-import.js && node --check lib/core/revision.js && node --check lib/core/review.js && node --check lib/core/memory.js && node --check lib/core/world-audit.js && node --check lib/core/world-cast.js && node --check tests/revision.test.mjs && node --check tests/overview.test.mjs && node --check tests/review.test.mjs && node --check tests/memory.test.mjs && node --check tests/novel-learn.test.mjs && node --check tests/novel-import.test.mjs && node --check tests/world-audit.test.mjs && node --check tests/world-cast.test.mjs && node --check tests/files-template.test.mjs && node --check tests/whole-book.test.mjs",
